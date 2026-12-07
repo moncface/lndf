@@ -1,5 +1,13 @@
 # LNDF specification changelog
 
+## 2026-12 — documentation only
+
+No change to the specification.
+
+- README: link to Shared Context Confirmation (SCC) and the three-layer lifecycle (SCR stops, SCC confirms, LNDF records).
+- README: the conversational footer can carry an `scc:` field; its values are defined by SCC.
+- README: SCR v0.2 extends Principle 1 (invariance test, registered shared context). The five principles printed in the README are a summary; SCR stays authoritative.
+
 ## v0.2 — written 2026-10, published 2026-11
 
 The rule did not change: write only what the reader cannot infer. What it points at did.

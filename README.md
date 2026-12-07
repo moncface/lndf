@@ -27,7 +27,7 @@ The same four kinds appear on three surfaces — a comment above the line, a tra
 
 The first purpose is **continuity**: the next session, the next agent, or the next model picks up the judgment without re-deriving it. Token reduction follows, but it is a by-product, not the goal.
 
-LNDF is an implementation of [Shared Context Reduction (SCR)](https://github.com/moncface/scr) — the general principle of not transmitting what both parties already know. The Five Communication Safety Principles below are defined in the SCR specification and apply to every SCR implementation.
+LNDF is an implementation of [Shared Context Reduction (SCR)](https://github.com/moncface/scr) — the general principle of not transmitting what both parties already know. The Five Communication Safety Principles below are defined in the SCR specification and apply to every SCR implementation. Two companion specifications complete the lifecycle: SCR says when a reader must stop and ask, [Shared Context Confirmation (SCC)](https://github.com/moncface/scc) says how to ask, and LNDF records what was decided.
 
 ---
 
@@ -272,7 +272,7 @@ The file is a **transport**, not a ledger. It carries judgment between agents (a
 
 ### Conversational surface
 
-The same discipline runs in the author's chat sessions as a one- or two-line footer on every reply (intent, topic, tier, turn count; and for decisions, the reference, the rejected option, the next step and the deadline), with tiered records in a database for hand-off between sessions. That layer has been in daily operation since early 2026 and is the origin of the four kinds. Its public specification will be published separately; this repository documents the code-side surfaces.
+The same discipline runs in the author's chat sessions as a one- or two-line footer on every reply (intent, topic, tier, turn count; and for decisions, the reference, the rejected option, the next step and the deadline), with tiered records in a database for hand-off between sessions. That layer has been in daily operation since early 2026 and is the origin of the four kinds. Its public specification will be published separately; this repository documents the code-side surfaces. When a reply raises one of the confirmation stages defined by [SCC](https://github.com/moncface/scc), the footer records it as one field (`scc:probe`, `scc:alert`, `scc:challenge`, `scc:halt`). The stages and their forms are specified in SCC, not here.
 
 ---
 
@@ -317,6 +317,8 @@ The recommended approach is **hybrid**: use LNDF for LLM communication, maintain
 ## Communication Safety Principles
 
 > These principles are formally defined in [SCR (Shared Context Reduction)](https://github.com/moncface/scr). They apply to all SCR implementations, including LNDF.
+>
+> The wording below is LNDF's summary of them. SCR is authoritative: since SCR v0.2, Principle 1 also carries an invariance test and admits *registered shared context* (terms the two parties have explicitly registered) alongside universal facts.
 
 LNDF operates under five communication principles that govern what an LLM may and may not infer from omitted information:
 
